@@ -117,6 +117,11 @@ impl<A: ApiHandler> ApiServer<A> {
 		info!("{} server listening on {}", server_name, bind_addr);
 
 		match bind_addr {
+			UnixOrTCPSocketAddress::SystemdSocket(ref name) => {
+				let listener = garage_util::socket_address::take_systemd_socket(name)?;
+				let handler = move |request, socketaddr| self.clone().handler(request, socketaddr);
+				server_loop(server_name, listener, handler, must_exit).await
+			}
 			UnixOrTCPSocketAddress::TCPSocket(addr) => {
 				let listener = TcpListener::bind(addr).await?;
 

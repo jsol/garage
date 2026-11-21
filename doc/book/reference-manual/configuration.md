@@ -801,6 +801,15 @@ This endpoint does not support TLS: a reverse proxy should be used to provide it
 
 Alternatively, since `v0.8.5`, a path can be used to create a unix socket with 0222 mode.
 
+`systemd:<name>` instead accepts an inherited listening TCP socket selected by
+`FileDescriptorName=<name>` in an `Accept=no` socket unit. Garage does not bind
+a replacement if the socket is missing or invalid. Each HTTP endpoint must use
+a distinct name. IPv4 and IPv6 TCP listeners are supported, but inherited Unix
+sockets are not. This syntax also works for the K2V API, website `bind_addr`,
+and admin `api_bind_addr`, but not `rpc_bind_addr`.
+See the [systemd cookbook](@/documentation/cookbook/systemd.md#socket-activation-with-a-private-network)
+for unit files, network isolation, and CLI access instructions.
+
 #### `s3_region` {#s3_region}
 
 Garage will accept S3 API calls that are targeted to the S3 region defined here.

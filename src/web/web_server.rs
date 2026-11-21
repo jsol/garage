@@ -97,6 +97,12 @@ impl WebServer {
 		info!("Web server listening on {}", bind_addr);
 
 		match bind_addr {
+			UnixOrTCPSocketAddress::SystemdSocket(ref name) => {
+				let listener = garage_util::socket_address::take_systemd_socket(name)?;
+				let handler =
+					move |stream, socketaddr| self.clone().handle_request(stream, socketaddr);
+				server_loop(server_name, listener, handler, must_exit).await
+			}
 			UnixOrTCPSocketAddress::TCPSocket(addr) => {
 				let listener = TcpListener::bind(addr).await?;
 

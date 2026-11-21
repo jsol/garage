@@ -36,6 +36,15 @@ pub async fn run_server(
 ) -> Result<(), Error> {
 	info!("Loading configuration from {}...", config_file.display());
 	let config = fill_secrets(read_config(config_file)?, secrets)?;
+	garage_util::socket_address::validate_systemd_sockets(
+		config
+			.s3_api
+			.api_bind_addr
+			.iter()
+			.chain(config.admin.api_bind_addr.iter())
+			.chain(config.s3_web.iter().map(|c| &c.bind_addr))
+			.chain(config.k2v_api.iter().map(|c| &c.api_bind_addr)),
+	)?;
 
 	// ---- Initialize Garage internals ----
 

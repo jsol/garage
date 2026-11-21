@@ -1,0 +1,27 @@
+[Unit]
+Description=Garage single-node object store
+Requires=garage.socket
+After=garage.socket
+
+[Service]
+ExecStart=/usr/local/bin/garage -c /etc/garage.toml --rpc-secret-file %d/rpc_secret server --single-node
+LoadCredential=rpc_secret:/etc/garage-rpc-secret
+Sockets=garage.socket
+Restart=on-failure
+RestartSec=5s
+StateDirectory=garage
+DynamicUser=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SocketBindDeny=any
+SocketBindAllow=ipv4:tcp:3901
+SocketBindAllow=ipv4:tcp:3903
+LimitNOFILE=42000
+
+[Install]
+WantedBy=multi-user.target

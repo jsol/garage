@@ -1,0 +1,10 @@
+[Unit]
+Description=Garage S3 HTTP socket
+
+[Socket]
+ListenStream=127.0.0.1:3900
+FileDescriptorName=s3
+Accept=no
+
+[Install]
+WantedBy=sockets.target

@@ -64,6 +64,9 @@ struct Opt {
 }
 
 fn main() {
+	// listenfd consumes activation environment variables before any threads start.
+	unsafe { garage_util::socket_address::init_systemd_sockets() };
+
 	// Initialize version and features info
 	let features = &[
 		#[cfg(feature = "bundled-libs")]
