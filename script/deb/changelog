@@ -1,0 +1,5 @@
+garage (2.5.0-1) unstable; urgency=medium
+
+  * Package Garage for Ubuntu 26.04 with systemd socket activation.
+
+ -- Garage packaging <jsol@users.noreply.github.com>  Sat, 21 Nov 2026 12:00:00 +0100

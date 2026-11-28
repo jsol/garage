@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+case "$1" in
+    remove)
+        deb-systemd-helper disable garage.socket garage.service >/dev/null || true
+        if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+            systemctl --system daemon-reload >/dev/null || true
+        fi
+        ;;
+    purge)
+        deb-systemd-helper purge garage.socket garage.service >/dev/null || true
+        rm -f /etc/garage-rpc-secret
+        ;;
+esac

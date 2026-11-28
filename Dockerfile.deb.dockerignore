@@ -1,0 +1,15 @@
+**
+!Cargo.toml
+!Cargo.lock
+!README.md
+!LICENSE
+!src/
+!src/**
+!fuzz/
+!fuzz/**
+!script/
+!script/systemd/
+!script/systemd/**
+!script/deb/
+!script/deb/**
+**/__pycache__
